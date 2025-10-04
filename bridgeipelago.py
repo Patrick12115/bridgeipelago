@@ -525,9 +525,10 @@ async def ProcessItemQueue():
                 item = str(LookupItem(game,itemmessage['data'][2]['text']))
                 itemclass = str(itemmessage['data'][2]['flags'])
                 location = str(LookupLocation(game,itemmessage['data'][4]['text']))
-
-                iitem = SpecialFormat(item,ItemClassColor(int(itemclass)),0)
-                message = "" + name + " found their " + iitem + "\nCheck: " + location
+                
+                iname = SpecialFormat(name, 6, 1)
+                iitem = SpecialFormat(item,ItemClassColor(int(itemclass)),1)
+                message = "" + iname + " found their " + iitem + "\n\u00A0Check: " + location
 
 
                 ItemCheckLogMessage = name + "||" + item + "||" + name + "||" + location + "\n"
@@ -544,9 +545,11 @@ async def ProcessItemQueue():
                 itemclass = str(itemmessage['data'][2]['flags'])
                 recipient = str(LookupSlot(itemmessage['data'][4]['text']))
                 location = str(LookupLocation(game,itemmessage['data'][6]['text']))
-
-                iitem = SpecialFormat(item,ItemClassColor(int(itemclass)),0)
-                message = "" + name + " sent " + iitem + " to " + recipient + "\nCheck: " + location
+                
+                iname = SpecialFormat(name, 6, 1)
+                irecipient = SpecialFormat(recipient, 7, 1)
+                iitem = SpecialFormat(item,ItemClassColor(int(itemclass)),1)
+                message = "" + iname + " sent " + iitem + " to " + irecipient + "\n\u00A0Check: " + location
             
 
                 ItemCheckLogMessage = recipient + "||" + item + "||" + name + "||" + location + "||" + itemclass + "\n"
@@ -1463,7 +1466,7 @@ def SpecialFormat(text,color,format):
         case 2:
             iformat = 4
 
-    itext =  "\u001b[" + str(iformat) + ";" + str(icolor) + "m" + text + "\u001b[0m"
+    itext =  "\u001b[" + str(iformat) + ";" + str(icolor) + "m" + " " + text + " " + "\u001b[0m"
     return itext
 
 def SetEnvVariable(key, value):
